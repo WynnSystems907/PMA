@@ -1,0 +1,1 @@
+"""Resolution memory: store and reapply user selections by canonical key."""

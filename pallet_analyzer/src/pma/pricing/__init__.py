@@ -1,0 +1,1 @@
+"""Pricing, profit, and max bid decision output."""

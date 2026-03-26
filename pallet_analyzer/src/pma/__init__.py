@@ -1,0 +1,1 @@
+"""Pallet Manifest Analyzer (PMA)."""

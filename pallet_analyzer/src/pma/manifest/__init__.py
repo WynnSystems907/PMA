@@ -1,0 +1,1 @@
+"""Manifest ingestion and normalization (CSV MVP)."""

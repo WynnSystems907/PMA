@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: web_api/Dockerfile
+    env_file:
+      - .env
+    environment:
+      PMA_DB_PATH: ${PMA_DB_PATH:-/data/app.sqlite3}
+      PMA_CACHE_DIR: ${PMA_CACHE_DIR:-/data/cache}
+      PMA_WEB_ORIGINS: ${PMA_WEB_ORIGINS:-http://localhost:${PMA_WEB_PORT:-3000}}
+    volumes:
+      - pma_data:/data
+    ports:
+      - "${PMA_API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: web_next/Dockerfile
+    env_file:
+      - .env
+    environment:
+      NEXT_PUBLIC_PMA_API_BASE_URL: ${NEXT_PUBLIC_PMA_API_BASE_URL:-http://localhost:${PMA_API_PORT:-8000}}
+    ports:
+      - "${PMA_WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pma_data: {}
